@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Hasil Pencarian - realme</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">realme</a>
+        </div>
+    </header>
+
+    <main class="container search-main">
+        <h1>Hasil Pencarian untuk: "<span id="search-query"></span>"</h1>
+        <p>Menampilkan hasil simulasi produk Phone dan AIoT.</p>
+        
+        <div id="results-list">
+            <div class="search-result-item">
+                <h3>realme 12 Pro+ 5G</h3>
+                <p>Smartphone terbaik untuk fotografi potret. <a href="product-detail.html?id=realme-12-pro-plus">Lihat Detail</a></p>
+            </div>
+            <div class="search-result-item">
+                <h3>realme Buds Air 5</h3>
+                <p>Ditemukan di kategori AIoT. TWS dengan peredam bising aktif. <a href="product-detail.html?id=realme-buds-air-5">Lihat Detail</a></p>
+            </div>
+            <p style="margin-top: 30px;">Untuk implementasi pencarian yang sesungguhnya, Anda perlu mengolah data di JavaScript atau sisi server.</p>
+            <br>
+            <a href="index.html" class="cta-button secondary">Kembali ke Beranda</a>
+        </div>
+    </main>
+
+    <footer>
+        <section class="quick-ads container footer-quick-ads">
+            <ul class="random-layout">
+                <li><a href="gt-series.html">Flagship Killer realme GT 6: Mulai Pre-Order Sekarang!</a></li>
+                <li><a href="c-series.html">realme C Series: Baterai Tahan Lama Mulai Rp 1 Jutaan!</a></li>
+                <li><a href="promo-januari.html">Promo Akhir Tahun Terakhir: Diskon Gadget Hingga 60%!</a></li>
+                <li><a href="watch-promo.html">Dapatkan realme Watch Terbaru Diskon 25% Hari Ini!</a></li>
+                <li><a href="trade-in.html">Tukarkan Smartphone Lama Anda, Nikmati Potongan Harga Hingga Rp 500 Ribu.</a></li>
+                <li><a href="bud-air-5-pro.html">realme Bud Air 5 Pro: Audio Hi-Res Siap Dibeli.</a></li>
+               
+            </ul>
+        </section>
+
+        <div class="footer-content container">
+            <div class="footer-column">
+                <h4>realme</h4>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="support.html">Pusat Bantuan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Produk</h4>
+                <ul>
+                    <li><a href="#phone-showcase">Phone</a></li>
+                    <li><a href="laptop.html">Laptop</a></li>
+                    <li><a href="#aiot-showcase">AIoT</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 realme. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const query = new URLSearchParams(window.location.search).get('q');
+            const searchQuerySpan = document.getElementById('search-query');
+            
+            if (query) {
+                searchQuerySpan.textContent = decodeURIComponent(query);
+            } else {
+                searchQuerySpan.textContent = 'Semua Produk';
+            }
+        });
+    </script>
+
+    <style>
+        .search-main {
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+        .search-main h1 {
+            margin-bottom: 10px;
+        }
+        .search-main span {
+            color: var(--primary-yellow);
+            font-weight: bold;
+        }
+        .search-result-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .search-result-item h3 {
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+    </style>
+</body>
+</html>

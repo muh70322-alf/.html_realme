@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Keranjang Belanja - realme</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Gaya spesifik untuk halaman keranjang */
+        .cart-main {padding: 60px 0; min-height: 70vh;}
+        .cart-main h1 {margin-bottom: 30px;}
+        table {width: 100%; border-collapse: collapse; margin-top: 20px;}
+        th, td {text-align: left; padding: 15px; border-bottom: 1px solid var(--border-color);}
+        th {background-color: var(--light-bg); font-weight: 600;}
+        td a {color: var(--text-color); font-weight: 500;}
+        td a:hover {color: var(--primary-yellow);}
+        .total-row td {border-top: 2px solid #333; font-size: 1.2rem; font-weight: 700;}
+        .remove-button {background: none; border: none; color: #ff4d4f; cursor: pointer; font-size: 1.1rem; transition: color 0.3s;}
+        .remove-button:hover {color: #cc0000;}
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">realme</a>
+        </div>
+    </header>
+
+    <main class="container cart-main">
+        <h1>Keranjang Belanja Anda</h1>
+        <div id="cart-page-items">
+            </div>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2024 realme. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('cart-page-items');
+
+            function loadCart() {
+                let cart = JSON.parse(localStorage.getItem('realmeCart')) || [];
+                
+                if (cart.length === 0) {
+                    container.innerHTML = '<p>Keranjang Anda kosong. <a href="index.html">Belanja sekarang</a>.</p>';
+                    return;
+                }
+
+                let total = 0;
+                let html = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th>Harga</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                cart.forEach(item => {
+                    // **PERBAIKAN: Menambahkan tautan ke halaman detail produk**
+                    html += `
+                        <tr>
+                            <td>
+                                <a href="product-detail.html?id=${item.id}">${item.name}</a>
+                            </td>
+                            <td>Rp ${item.price.toLocaleString('id-ID')}</td>
+                            <td><button class="remove-button" data-product-id="${item.id}"><i class="fas fa-trash"></i> Hapus</button></td>
+                        </tr>
+                    `;
+                    total += item.price;
+                });
+
+                html += `
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="1"></td>
+                                <td>Total:</td>
+                                <td>Rp ${total.toLocaleString('id-ID')}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <div style="margin-top: 30px; text-align: right;">
+                         <button class="cta-button primary">Lanjutkan ke Pembayaran</button>
+                    </div>
+                `;
+                container.innerHTML = html;
+            }
+
+            // Fungsi untuk menghapus item
+            function removeFromCart(productId) {
+                let cart = JSON.parse(localStorage.getItem('realmeCart')) || [];
+                const newCart = cart.filter(item => item.id !== productId);
+                localStorage.setItem('realmeCart', JSON.stringify(newCart));
+                loadCart();
+            }
+
+            // Delegasi event untuk tombol hapus
+            container.addEventListener('click', (e) => {
+                if (e.target.closest('.remove-button')) {
+                    const productId = e.target.closest('.remove-button').dataset.productId;
+                    removeFromCart(productId);
+                }
+            });
+
+            loadCart();
+        });
+    </script>
+</body>
+</html>

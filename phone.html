@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>realme Phone Series - Dare to Leap</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .page-main { padding: 40px 0; }
+        .page-title { font-size: 2.5rem; margin-bottom: 5px; font-weight: 700; color: var(--primary-yellow); }
+        .page-subtitle { font-size: 1.1rem; margin-bottom: 30px; color: var(--text-light); }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">realme</a>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="phone.html" class="active">Phone</a></li>
+                    <li><a href="aiot.html">AIoT</a></li>
+                    <li><a href="laptop.html">Laptop</a></li>
+                    <li><a href="support.html">Support</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" id="search-icon"><i class="fas fa-search"></i></a>
+                <a href="login.html"><i class="fas fa-user"></i></a>
+                <a href="#" id="cart-icon"><i class="fas fa-shopping-cart"></i> <span id="cart-count" class="cart-count">0</span></a>
+            </div>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div id="search-overlay" class="search-overlay"><div class="search-container"><input type="text" id="search-input" placeholder="Cari produk realme..."><button id="search-close"><i class="fas fa-times"></i></button></div></div>
+    <div id="mini-cart" class="mini-cart"><div class="mini-cart-header"><h3>Keranjang Saya</h3><button id="cart-close"><i class="fas fa-times"></i></button></div><div id="cart-items" class="cart-items"></div><div class="mini-cart-footer"><a href="cart.html" class="cta-button primary">Lihat Keranjang</a></div></div>
+    <div id="notification-modal" class="modal"><div class="modal-content"><span class="close-modal">&times;</span><p id="notification-text"></p></div></div>
+
+
+    <main class="container page-main">
+        <h1 class="page-title">realme Phone Series</h1>
+        <p class="page-subtitle">Pilihan Smartphone Terbaik dengan Performa dan Desain Unggul.</p>
+        
+        <section class="product-showcase">
+            <div class="product-grid" id="phone-grid">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2024 realme. Dibuat dengan Dare to Leap Spirit.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

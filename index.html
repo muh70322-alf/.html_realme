@@ -1,0 +1,223 @@
+<!DOCTYPE html> <!-- Mendefinisikan dokumen sebagai HTML5 -->
+<html lang="id"> <!-- Bahasa dokumen: Indonesia -->
+<head>
+    <meta charset="UTF-8"> <!-- Encoding karakter (mendukung huruf/simbol internasional) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Agar layout responsif di mobile (lebar mengikuti device) -->
+
+    <title>realme Indonesia - Dare to Leap</title> <!-- Judul tab browser -->
+
+    <link rel="stylesheet" href="style.css"> <!-- Memanggil CSS lokal -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Memanggil Font Awesome untuk ikon (search, user, cart, bars, dll) -->
+</head>
+
+<body>
+    <header class="navbar"> <!-- Bagian header / navbar atas -->
+        <div class="container"> <!-- Wrapper untuk membatasi lebar & merapikan layout -->
+            <a href="index.html" class="logo">realme</a> <!-- Logo yang mengarah ke halaman utama -->
+
+            <nav class="nav-menu" id="nav-menu">
+                <!-- Menu navigasi utama, id biasanya dipakai JS untuk toggle hamburger -->
+                <ul>
+                    <li><a href="#phone-showcase">Phone</a></li> <!-- Scroll ke section phone -->
+                    <li><a href="laptop.html">Laptop</a></li> <!-- Pindah ke halaman laptop -->
+                    <li><a href="#aiot-showcase">AIoT</a></li> <!-- Scroll ke section AIoT -->
+                    <li><a href="support.html">Support</a></li> <!-- Pindah ke halaman support -->
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <!-- Kumpulan ikon di kanan navbar -->
+                <a href="#" id="search-icon"><i class="fas fa-search"></i></a>
+                <!-- Tombol membuka overlay search (dikontrol JS lewat id search-icon) -->
+
+                <a href="login.html"><i class="fas fa-user"></i></a>
+                <!-- Ikon user menuju login -->
+
+                <a href="cart.html" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                    <!-- Badge jumlah item di cart (biasanya diupdate lewat JS) -->
+                </a>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <!-- Tombol hamburger untuk tampilan mobile -->
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <div id="search-overlay" class="search-overlay">
+        <!-- Overlay pencarian (muncul saat klik search icon) -->
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Cari produk realme...">
+            <!-- Input pencarian (id untuk dibaca/di-handle JS) -->
+
+            <button id="search-close"><i class="fas fa-times"></i></button>
+            <!-- Tombol menutup overlay search -->
+        </div>
+    </div>
+
+    <div id="mini-cart" class="mini-cart">
+        <!-- Mini cart (panel keranjang kecil) biasanya slide-in/overlay -->
+        <div class="mini-cart-header">
+            <h3>Keranjang Belanja</h3>
+            <button id="cart-close"><i class="fas fa-times"></i></button>
+            <!-- Tombol menutup mini cart -->
+        </div>
+
+        <div class="mini-cart-items" id="cart-items">
+            <!-- List item cart akan di-render lewat JavaScript ke dalam div ini -->
+        </div>
+
+        <div class="mini-cart-footer">
+            <a href="cart.html" class="cta-button primary full-width">Lihat Keranjang</a>
+            <!-- CTA menuju halaman cart -->
+        </div>
+    </div>
+
+    <main>
+        <section class="hero-slider">
+            <!-- Bagian slider hero/banner utama -->
+            <div class="slide-wrapper">
+                <!-- Wrapper berisi beberapa slide -->
+
+                <div class="slide active" style="background-color: #1a1a1a;" data-hero-id="realme-gt-6">
+                    <!-- Slide pertama: active berarti yang tampil duluan.
+                         data-hero-id biasanya dipakai JS untuk identitas produk -->
+                    <img src="70.jpg" alt="realme GT 6">
+                    <!-- Gambar hero -->
+
+                    <div class="slide-content">
+                        <!-- Teks & tombol pada hero -->
+                        <h1>realme GT 6</h1>
+                        <p>Flagship Killer dengan Performa dan Fotografi Terbaik.</p>
+
+                        <div class="hero-actions">
+                            <a href="product-detail.html?id=realme-gt-6"
+                               class="cta-button secondary view-hero-btn">Lihat Detail</a>
+                            <!-- Tombol menuju halaman detail produk dengan query id -->
+
+                            <button class="cta-button primary add-hero-btn">Pre-Order Sekarang</button>
+                            <!-- Tombol aksi (kemungkinan add to cart / pre-order via JS) -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide" style="background-color: #333;" data-hero-id="realme-book-pro-i9">
+                    <!-- Slide kedua -->
+                    <img src="69.jpg" alt="realme Book Pro">
+
+                    <div class="slide-content">
+                        <h1>realme Book Pro i9</h1>
+                        <p>Kekuatan Intel Core i9 dalam desain ultra-tipis.</p>
+
+                        <div class="hero-actions">
+                            <a href="product-detail.html?id=realme-book-pro-i9"
+                               class="cta-button secondary view-hero-btn">Lihat Detail</a>
+
+                            <button class="cta-button primary add-hero-btn">Beli Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slider-dots"></div>
+            <!-- Tempat indikator titik slider (biasanya dibuat oleh JS) -->
+        </section>
+
+        <section class="product-showcase container" id="phone-showcase">
+            <!-- Section daftar produk phone -->
+            <div class="section-header">
+                <h2>realme Phone</h2>
+                <a href="#phone-showcase" class="view-all">
+                    Lihat Semua Phone <i class="fas fa-arrow-right"></i>
+                </a>
+                <!-- Link view all (di sini masih anchor ke section yang sama) -->
+            </div>
+
+            <div class="product-grid" id="phone-showcase-grid">
+                <!-- Grid card produk phone akan diisi/digenerate lewat JS -->
+            </div>
+        </section>
+
+        <section class="product-showcase container" id="aiot-showcase">
+            <!-- Section daftar produk AIoT -->
+            <div class="section-header">
+                <h2>realme AIoT</h2>
+                <a href="#aiot-showcase" class="view-all">
+                    Lihat Semua AIoT <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="product-grid" id="aiot-showcase-grid">
+                <!-- Grid card produk AIoT akan diisi/digenerate lewat JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <section class="quick-ads container footer-quick-ads">
+            <!-- Bagian link promosi cepat di footer -->
+            <ul class="random-layout">
+                <!-- List promo/ads, class random-layout biasanya untuk styling layout unik -->
+                <li><a href="gt-series.html">Flagship Killer realme GT 6: Mulai Pre-Order Sekarang!</a></li>
+                <li><a href="c-series.html">realme C Series: Baterai Tahan Lama Mulai Rp 1 Jutaan!</a></li>
+                <li><a href="promo-januari.html">Promo Akhir Tahun Terakhir: Diskon Gadget Hingga 60%!</a></li>
+                <li><a href="watch-promo.html">Dapatkan realme Watch Terbaru Diskon 25% Hari Ini!</a></li>
+                <li><a href="trade-in.html">Tukarkan Smartphone Lama Anda, Nikmati Potongan Harga Hingga Rp 500 Ribu.</a></li>
+                <li><a href="bud-air-5-pro.html">realme Bud Air 5 Pro: Audio Hi-Res Siap Dibeli.</a></li>
+            </ul>
+        </section>
+
+        <div class="footer-content container">
+            <!-- Isi utama footer, dibagi kolom -->
+            <div class="footer-column">
+                <h4>realme</h4>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="support.html">Pusat Bantuan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Produk</h4>
+                <ul>
+                    <li><a href="#phone-showcase">Phone</a></li>
+                    <li><a href="laptop.html">Laptop</a></li>
+                    <li><a href="#aiot-showcase">AIoT</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <!-- Bagian copyright -->
+            <p>&copy; 2024 realme. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="notification-modal" class="modal">
+        <!-- Modal notifikasi (pop-up) -->
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <!-- Tombol close modal -->
+
+            <p id="notification-text"></p>
+            <!-- Teks notifikasi akan diisi JS -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- File JavaScript untuk:
+         - hamburger toggle
+         - search overlay open/close
+         - mini cart open/close + render item
+         - slider (slide active, dots)
+         - render produk pada grid
+         - modal notifikasi
+    -->
+</body>
+</html>

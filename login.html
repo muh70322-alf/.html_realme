@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Login - realme</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <form class="login-form">
+            <a href="index.html" class="logo">realme</a>
+            <h2>Masuk ke Akun Anda</h2>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            
+            <button type="submit" class="cta-button primary">Masuk</button>
+            
+            <p>Belum punya akun? <a href="#">Daftar</a></p>
+        </form>
+    </div>
+
+    <script>
+        document.querySelector('.login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Fitur login hanya simulasi. Anda akan diarahkan ke halaman utama.');
+            window.location.href = 'index.html'; 
+        });
+    </script>
+
+    <style>
+        body { background-color: var(--light-bg); }
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-form {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-form .logo {
+            display: block;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: #000;
+        }
+        .login-form h2 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .login-form button {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+    </style>
+</body>
+</html>

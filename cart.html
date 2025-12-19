@@ -1,0 +1,206 @@
+<!DOCTYPE html> <!-- Deklarasi dokumen HTML5 -->
+<html lang="id"> <!-- Bahasa halaman: Indonesia -->
+<head>
+    <title>Keranjang Belanja - realme</title> <!-- Judul tab browser -->
+
+    <link rel="stylesheet" href="style.css"> <!-- CSS utama (global) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Library ikon Font Awesome (trash, dll) -->
+
+    <style>
+        /* CSS khusus halaman cart (untuk melengkapi style.css) */
+        .cart-main {padding: 60px 0; min-height: 70vh;} /* jarak atas-bawah & tinggi minimum */
+        .cart-main h1 {margin-bottom: 30px;} /* jarak bawah judul */
+
+        table {width: 100%; border-collapse: collapse; margin-top: 20px;} /* tabel full width & rapih */
+        th, td {text-align: left; padding: 15px; border-bottom: 1px solid var(--border-color);}
+        /* padding sel & garis bawah per baris (var-- dari style.css) */
+
+        th {background-color: var(--light-bg); font-weight: 600;} /* header tabel */
+        td a {color: var(--text-color); font-weight: 500;} /* link nama produk */
+        td a:hover {color: var(--primary-yellow);} /* hover link */
+
+        .total-row td {border-top: 2px solid #333; font-size: 1.2rem; font-weight: 700;}
+        /* baris total ditebalkan & diberi garis atas */
+
+        .remove-button {
+            background: none; border: none; color: #ff4d4f; cursor: pointer;
+            font-size: 1.1rem; transition: color 0.3s;
+        } /* tombol hapus bergaya teks */
+        .remove-button:hover {color: #cc0000;} /* warna lebih gelap saat hover */
+
+        .checkout-actions { margin-top: 30px; text-align: right; }
+        /* area tombol checkout rata kanan */
+    </style>
+</head>
+
+<body>
+    <header class="navbar"> <!-- Header sederhana (tanpa menu lengkap) -->
+        <div class="container">
+            <a href="index.html" class="logo">realme</a> <!-- Logo kembali ke beranda -->
+        </div>
+    </header>
+
+    <main class="container cart-main">
+        <!-- Area utama halaman keranjang -->
+        <h1>Keranjang Belanja Anda</h1>
+
+        <div id="cart-page-items"></div>
+        <!-- Konten keranjang akan di-render oleh JavaScript ke dalam div ini -->
+    </main>
+
+    <footer>
+        <!-- Footer berisi quick ads + kolom informasi (sama seperti halaman lain) -->
+        <section class="quick-ads container footer-quick-ads">
+            <ul class="random-layout">
+                <li><a href="gt-series.html">Flagship Killer realme GT 6: Mulai Pre-Order Sekarang!</a></li>
+                <li><a href="c-series.html">realme C Series: Baterai Tahan Lama Mulai Rp 1 Jutaan!</a></li>
+                <li><a href="promo-januari.html">Promo Akhir Tahun Terakhir: Diskon Gadget Hingga 60%!</a></li>
+                <li><a href="watch-promo.html">Dapatkan realme Watch Terbaru Diskon 25% Hari Ini!</a></li>
+                <li><a href="trade-in.html">Tukarkan Smartphone Lama Anda, Nikmati Potongan Harga Hingga Rp 500 Ribu.</a></li>
+                <li><a href="bud-air-5-pro.html">realme Bud Air 5 Pro: Audio Hi-Res Siap Dibeli.</a></li>
+            </ul>
+        </section>
+
+        <div class="footer-content container">
+            <div class="footer-column">
+                <h4>realme</h4>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="support.html">Pusat Bantuan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Produk</h4>
+                <ul>
+                    <li><a href="#phone-showcase">Phone</a></li> <!-- Di halaman cart, id ini tidak ada -->
+                    <li><a href="laptop.html">Laptop</a></li>
+                    <li><a href="#aiot-showcase">AIoT</a></li> <!-- Di halaman cart, id ini tidak ada -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 realme. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('cart-page-items'); // target render keranjang
+
+            // --- Fungsionalitas Keranjang ---
+
+            function loadCart() {
+                // Ambil data keranjang dari localStorage.
+                // Jika belum ada, default jadi array kosong.
+                let cart = JSON.parse(localStorage.getItem('realmeCart')) || [];
+
+                // Jika kosong, tampilkan pesan dan link belanja
+                if (cart.length === 0) {
+                    container.innerHTML = '<p>Keranjang Anda kosong. <a href="index.html">Belanja sekarang</a>.</p>';
+                    return;
+                }
+
+                let total = 0; // penampung total harga
+                let html = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th>Harga</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                // Mulai membangun HTML tabel secara dinamis
+
+                cart.forEach(item => {
+                    // Tambah 1 baris per item cart
+                    html += `
+                        <tr>
+                            <td>
+                                <a href="product-detail.html?id=${item.id}">${item.name}</a>
+                                <!-- Link ke detail produk memakai query id -->
+                            </td>
+                            <td>Rp ${item.price.toLocaleString('id-ID')}</td>
+                            <!-- Harga diformat gaya Indonesia (ribuan pakai titik) -->
+
+                            <td>
+                                <button class="remove-button" data-product-id="${item.id}">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </button>
+                                <!-- Tombol hapus: simpan id produk di data-product-id -->
+                            </td>
+                        </tr>
+                    `;
+                    total += item.price; // akumulasi total harga
+                });
+
+                html += `
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td colspan="1"></td>
+                                <td>Total:</td>
+                                <td>Rp ${total.toLocaleString('id-ID')}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <div class="checkout-actions">
+                        <button id="checkout-button" class="cta-button primary">
+                            Lanjutkan ke Pembayaran
+                        </button>
+                    </div>
+                `;
+                // Footer tabel total + tombol checkout
+
+                container.innerHTML = html; // render ke halaman
+
+                // Event listener tombol checkout dipasang setelah tombolnya ada di DOM
+                document.getElementById('checkout-button').addEventListener('click', handleCheckout);
+            }
+
+            // Menghapus item berdasarkan productId
+            function removeFromCart(productId) {
+                let cart = JSON.parse(localStorage.getItem('realmeCart')) || [];
+                const newCart = cart.filter(item => item.id !== productId);
+                // filter: hanya ambil item yang id-nya bukan yang dihapus
+
+                localStorage.setItem('realmeCart', JSON.stringify(newCart));
+                // simpan kembali cart terbaru
+
+                loadCart(); // render ulang tampilan
+            }
+
+            // Simulasi proses checkout
+            function handleCheckout() {
+                localStorage.removeItem('realmeCart');
+                // hapus data keranjang (anggap pesanan sukses)
+
+                alert('Checkout Berhasil! Terima kasih telah berbelanja di realme. Pesanan Anda akan segera diproses.');
+                // notifikasi sederhana
+
+                window.location.href = 'index.html';
+                // kembali ke beranda
+            }
+
+            // Delegasi event: satu listener untuk container, menangani klik tombol hapus
+            // Ini berguna karena tombol hapus dibuat dinamis lewat innerHTML
+            container.addEventListener('click', (e) => {
+                if (e.target.closest('.remove-button')) {
+                    const productId = e.target.closest('.remove-button').dataset.productId;
+                    // ambil id dari data-product-id
+                    removeFromCart(productId);
+                }
+            });
+
+            loadCart(); // panggil saat halaman pertama kali dibuka
+        });
+    </script>
+</body>
+</html>

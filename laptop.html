@@ -1,0 +1,172 @@
+<!DOCTYPE html> <!-- Deklarasi dokumen HTML5 -->
+<html lang="id"> <!-- Bahasa halaman: Indonesia -->
+<head>
+    <meta charset="UTF-8"> <!-- Encoding karakter (agar teks Indonesia aman) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Membuat tampilan responsif di perangkat mobile -->
+
+    <title>Laptop realme - Produktivitas Maksimal</title> <!-- Judul tab browser -->
+
+    <link rel="stylesheet" href="style.css"> <!-- CSS utama website -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Mengimpor font Poppins dari Google Fonts -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Library ikon Font Awesome (search, user, cart, hamburger, close) -->
+</head>
+
+<body>
+    <header class="navbar"> <!-- Navbar/header bagian atas -->
+        <div class="container"> <!-- Pembatas lebar konten -->
+            <a href="index.html" class="logo">realme</a> <!-- Logo kembali ke beranda -->
+
+            <nav class="nav-menu" id="nav-menu">
+                <!-- Menu navigasi (id dipakai JS untuk toggle hamburger) -->
+                <ul>
+                    <li><a href="index.html#phone-showcase">Phone</a></li>
+                    <!-- Ke section phone di halaman index -->
+
+                    <li><a href="laptop.html">Laptop</a></li>
+                    <!-- Ke halaman laptop (halaman ini) -->
+
+                    <li><a href="index.html#aiot-showcase">AIoT</a></li>
+                    <!-- Ke section AIoT di halaman index -->
+
+                    <li><a href="support.html">Support</a></li>
+                    <!-- Ke halaman support -->
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <!-- Ikon-ikon aksi di navbar -->
+                <a href="#" id="search-icon"><i class="fas fa-search"></i></a>
+                <!-- Membuka overlay pencarian (dikontrol JS) -->
+
+                <a href="login.html"><i class="fas fa-user"></i></a>
+                <!-- Ke halaman login -->
+
+                <a href="cart.html" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </a>
+                <!-- Ke halaman cart + badge jumlah item (diupdate JS) -->
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <!-- Tombol hamburger untuk tampilan mobile -->
+        </div>
+    </header>
+
+    <div id="search-overlay" class="search-overlay">
+        <!-- Overlay pencarian (muncul saat klik search) -->
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Cari produk realme...">
+            <!-- Input search -->
+
+            <button id="search-close"><i class="fas fa-times"></i></button>
+            <!-- Tombol menutup overlay -->
+        </div>
+    </div>
+
+    <div id="mini-cart" class="mini-cart">
+        <!-- Panel mini cart (biasanya slide-in) -->
+        <div class="mini-cart-header">
+            <h3>Keranjang Belanja</h3>
+            <button id="cart-close"><i class="fas fa-times"></i></button>
+            <!-- Tombol menutup mini cart -->
+        </div>
+
+        <div class="mini-cart-items" id="cart-items"></div>
+        <!-- Daftar item cart (di-render lewat JS) -->
+
+        <div class="mini-cart-footer">
+            <a href="cart.html" class="cta-button primary full-width">Lihat Keranjang</a>
+            <!-- Tombol menuju halaman cart -->
+        </div>
+    </div>
+
+    <div id="notification-modal" class="modal">
+        <!-- Modal notifikasi (misal: "berhasil ditambahkan ke keranjang") -->
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <!-- Tombol close modal -->
+
+            <p id="notification-text"></p>
+            <!-- Isi teks notifikasi dari JS -->
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Konten utama halaman laptop -->
+        <section class="product-showcase" id="laptop-list">
+            <!-- Section listing laptop -->
+
+            <div class="section-header" style="justify-content: center;">
+                <!-- Header section dibuat rata tengah via inline style -->
+                <h2 style="font-size: 2.5rem;">realme Book Series</h2>
+                <!-- Judul besar daftar laptop -->
+            </div>
+
+            <div class="product-grid" id="laptop-grid"></div>
+            <!-- Grid produk laptop akan diisi dengan card produk via script.js -->
+        </section>
+    </main>
+
+    <footer>
+        <!-- Footer (quick ads + link perusahaan & produk) -->
+        <section class="quick-ads container footer-quick-ads">
+            <ul class="random-layout">
+                <li><a href="gt-series.html">Flagship Killer realme GT 6: Mulai Pre-Order Sekarang!</a></li>
+                <li><a href="c-series.html">realme C Series: Baterai Tahan Lama Mulai Rp 1 Jutaan!</a></li>
+                <li><a href="promo-januari.html">Promo Akhir Tahun Terakhir: Diskon Gadget Hingga 60%!</a></li>
+                <li><a href="watch-promo.html">Dapatkan realme Watch Terbaru Diskon 25% Hari Ini!</a></li>
+                <li><a href="trade-in.html">Tukarkan Smartphone Lama Anda, Nikmati Potongan Harga Hingga Rp 500 Ribu.</a></li>
+                <li><a href="bud-air-5-pro.html">realme Bud Air 5 Pro: Audio Hi-Res Siap Dibeli.</a></li>
+            </ul>
+        </section>
+
+        <div class="footer-content container">
+            <div class="footer-column">
+                <h4>realme</h4>
+                <ul>
+                    <li><a href="#">Tentang Kami</a></li>
+                    <li><a href="#">Karir</a></li>
+                    <li><a href="support.html">Pusat Bantuan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Produk</h4>
+                <ul>
+                    <li><a href="#phone-showcase">Phone</a></li>
+                    <!-- Catatan: di halaman laptop tidak ada id phone-showcase,
+                         sebaiknya gunakan index.html#phone-showcase -->
+
+                    <li><a href="laptop.html">Laptop</a></li>
+
+                    <li><a href="#aiot-showcase">AIoT</a></li>
+                    <!-- Catatan: di halaman laptop tidak ada id aiot-showcase,
+                         sebaiknya gunakan index.html#aiot-showcase -->
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 realme. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- JavaScript utama (biasanya meng-handle):
+         - toggle hamburger menu
+         - open/close search overlay
+         - mini-cart open/close + render item
+         - update cart-count
+         - render produk laptop ke #laptop-grid
+         - notifikasi modal
+    -->
+</body>
+</html>
